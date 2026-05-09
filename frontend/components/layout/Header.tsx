@@ -1,15 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { ShoppingBag, User } from 'lucide-react'
+import { User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useCartStore, selectCartCount } from '@/store/cart'
 import { useAuthStore } from '@/store/auth'
 import { Nav } from './Nav'
 import { MobileMenu } from './MobileMenu'
+import { CartDrawer } from '@/components/cart/CartDrawer'
 
 export function Header() {
-  const cartCount = useCartStore(selectCartCount)
   const isAuthenticated = useAuthStore((s) => s.accessToken !== null)
 
   return (
@@ -30,16 +29,7 @@ export function Header() {
               <User className="h-5 w-5" />
             </Button>
           </Link>
-          <Link href="/cart" aria-label="Cart" className="relative">
-            <Button variant="ghost" size="icon">
-              <ShoppingBag className="h-5 w-5" />
-            </Button>
-            {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-brand-pink text-brand-dark text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
-                {cartCount}
-              </span>
-            )}
-          </Link>
+          <CartDrawer />
         </div>
       </div>
     </header>
