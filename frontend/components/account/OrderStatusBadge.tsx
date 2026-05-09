@@ -4,9 +4,9 @@ import type { OrderStatus } from '@/lib/types'
 const STYLES: Record<OrderStatus, string> = {
   PENDING: 'bg-brand-peach text-brand-dark',
   PAID: 'bg-brand-pink text-brand-dark',
-  SHIPPED: 'bg-orange-100 text-orange-800',
+  SHIPPED: 'bg-brand-apricot text-brand-dark',
   CANCELLED: 'bg-red-100 text-red-800',
-  PAYMENT_FAILED: 'bg-red-200 text-red-900',
+  PAYMENT_FAILED: 'bg-red-100 text-red-800',
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
