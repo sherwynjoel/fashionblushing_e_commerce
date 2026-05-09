@@ -5,7 +5,7 @@ export const SIZE_OPTIONS: Size[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
 export type OrderStatus = 'PENDING' | 'PAID' | 'SHIPPED' | 'CANCELLED' | 'PAYMENT_FAILED'
 export type PaymentStatus = 'PENDING' | 'SUCCESS' | 'FAILED'
-export type PaymentMethod = 'CARD' | 'UPI' | 'NET_BANKING' | 'COD'
+export type PaymentMethod = 'CARD' | 'UPI' | 'NET_BANKING' | 'COD' | 'RAZORPAY'
 
 export interface Category {
   id: number
