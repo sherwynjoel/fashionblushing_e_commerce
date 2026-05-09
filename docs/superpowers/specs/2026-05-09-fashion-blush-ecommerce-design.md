@@ -80,7 +80,7 @@ Replace existing LILA/AURA seeds with:
 1. Full Length Leggings
 2. Jeggings
 3. Kids Wear
-4. Palazo
+4. Palazzo
 5. Pyjama Set
 6. Shimmer Leggings
 7. Shimmer Leggings with Shawl
