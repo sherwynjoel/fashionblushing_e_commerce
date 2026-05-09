@@ -3,10 +3,9 @@
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL'
 export const SIZE_OPTIONS: Size[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
-export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED'
-export type PaymentStatus = 'PENDING' | 'COMPLETED' | 'FAILED' | 'REFUNDED'
-export type PaymentMethod = 'RAZORPAY' | 'COD'
-export type Role = 'USER' | 'ADMIN'
+export type OrderStatus = 'PENDING' | 'PAID' | 'SHIPPED' | 'CANCELLED' | 'PAYMENT_FAILED'
+export type PaymentStatus = 'PENDING' | 'SUCCESS' | 'FAILED'
+export type PaymentMethod = 'CARD' | 'UPI' | 'NET_BANKING' | 'COD'
 
 export interface Category {
   id: number
@@ -16,7 +15,7 @@ export interface Category {
 export interface Color {
   id: number
   name: string
-  hexCode: string
+  colorCode: string
 }
 
 export interface ProductImage {
@@ -49,13 +48,16 @@ export interface Product {
 
 export interface Address {
   id: number
-  fullName: string
-  phone: string
+  firstName: string
+  lastName: string
+  phoneNumber: string
   street: string
   city: string
   state: string
-  pincode: string
+  zipCode: string
   country: string
+  type: 'SHIPPING' | 'BILLING'
+  isDefault: boolean
 }
 
 export interface OrderItem {
@@ -83,10 +85,12 @@ export interface Order {
   id: number
   status: OrderStatus
   totalAmount: number
-  createdAt: string
+  orderDate: string
   items: OrderItem[]
   shippingAddress: Address
   payment: Payment | null
+  customerEmail: string
+  billingAddress: Address | null
 }
 
 export interface User {
@@ -94,8 +98,8 @@ export interface User {
   email: string
   firstName: string
   lastName: string
-  phone: string | null
-  role: Role
+  phoneNumber: string | null
+  roles: string[]
 }
 
 // Auth payloads
